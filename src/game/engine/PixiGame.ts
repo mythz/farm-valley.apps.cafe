@@ -2,8 +2,8 @@ import * as PIXI from 'pixi.js';
 import { GAME_CONFIG } from '../config/gameData';
 
 export class PixiGame {
-  public app: PIXI.Application;
-  public viewport: PIXI.Container;
+  public app!: PIXI.Application;
+  public viewport!: PIXI.Container;
   private canvas: HTMLCanvasElement;
   private isRunning: boolean = false;
   private lastFrameTime: number = 0;
@@ -11,45 +11,53 @@ export class PixiGame {
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
-
-    // Initialize PIXI Application
-    this.app = new PIXI.Application();
-
-    // Create viewport container for camera control
-    this.viewport = new PIXI.Container();
-    this.viewport.sortableChildren = true;
   }
 
   async initialize(): Promise<void> {
-    // Initialize the application with the canvas
-    await this.app.init({
-      canvas: this.canvas,
-      width: window.innerWidth,
-      height: window.innerHeight,
-      backgroundColor: 0x7ec850, // Grass green
-      resolution: window.devicePixelRatio || 1,
-      autoDensity: true,
-      antialias: false, // Keep it crisp for the hand-drawn style
-    });
+    try {
+      // Create and initialize PIXI Application
+      this.app = new PIXI.Application();
 
-    // Add viewport to stage
-    this.app.stage.addChild(this.viewport);
+      await this.app.init({
+        canvas: this.canvas,
+        width: window.innerWidth,
+        height: window.innerHeight,
+        background: 0x7ec850, // Grass green
+        resolution: window.devicePixelRatio || 1,
+        autoDensity: true,
+        antialias: false, // Keep it crisp for the hand-drawn style
+      });
 
-    // Center viewport
-    this.centerViewport();
+      // Create viewport container for camera control
+      this.viewport = new PIXI.Container();
+      this.viewport.sortableChildren = true;
 
-    // Handle window resize
-    window.addEventListener('resize', this.handleResize.bind(this));
+      // Add viewport to stage
+      this.app.stage.addChild(this.viewport);
 
-    console.log('PixiGame initialized');
+      // Center viewport
+      this.centerViewport();
+
+      // Handle window resize
+      window.addEventListener('resize', this.handleResize.bind(this));
+
+      console.log('PixiGame initialized successfully');
+    } catch (error) {
+      console.error('Failed to initialize PixiJS:', error);
+      throw error;
+    }
   }
 
   private handleResize(): void {
-    this.app.renderer.resize(window.innerWidth, window.innerHeight);
-    this.centerViewport();
+    if (this.app && this.app.renderer) {
+      this.app.renderer.resize(window.innerWidth, window.innerHeight);
+      this.centerViewport();
+    }
   }
 
   private centerViewport(): void {
+    if (!this.app || !this.viewport) return;
+
     // Center the viewport on the farm
     const gridWidth = GAME_CONFIG.GRID_WIDTH * GAME_CONFIG.TILE_SIZE;
     const gridHeight = GAME_CONFIG.GRID_HEIGHT * GAME_CONFIG.TILE_SIZE;
@@ -61,7 +69,7 @@ export class PixiGame {
   }
 
   start(): void {
-    if (!this.isRunning) {
+    if (!this.isRunning && this.app) {
       this.isRunning = true;
       this.lastFrameTime = Date.now();
       this.app.ticker.add(this.update, this);
@@ -70,7 +78,7 @@ export class PixiGame {
   }
 
   stop(): void {
-    if (this.isRunning) {
+    if (this.isRunning && this.app) {
       this.isRunning = false;
       this.app.ticker.remove(this.update, this);
       console.log('PixiGame stopped');
@@ -102,14 +110,20 @@ export class PixiGame {
   }
 
   addToViewport(displayObject: PIXI.Container): void {
-    this.viewport.addChild(displayObject);
+    if (this.viewport) {
+      this.viewport.addChild(displayObject);
+    }
   }
 
   removeFromViewport(displayObject: PIXI.Container): void {
-    this.viewport.removeChild(displayObject);
+    if (this.viewport) {
+      this.viewport.removeChild(displayObject);
+    }
   }
 
   setZoom(zoom: number): void {
+    if (!this.viewport) return;
+
     const clampedZoom = Math.max(
       GAME_CONFIG.ZOOM_MIN,
       Math.min(GAME_CONFIG.ZOOM_MAX, zoom)
@@ -119,7 +133,7 @@ export class PixiGame {
   }
 
   getZoom(): number {
-    return this.viewport.scale.x;
+    return this.viewport?.scale.x || 1;
   }
 
   zoomIn(amount: number = 0.1): void {
@@ -131,17 +145,21 @@ export class PixiGame {
   }
 
   moveCamera(x: number, y: number): void {
-    this.viewport.position.set(x, y);
+    if (this.viewport) {
+      this.viewport.position.set(x, y);
+    }
   }
 
   getCameraPosition(): { x: number; y: number } {
     return {
-      x: this.viewport.position.x,
-      y: this.viewport.position.y,
+      x: this.viewport?.position.x || 0,
+      y: this.viewport?.position.y || 0,
     };
   }
 
   screenToWorld(screenX: number, screenY: number): { x: number; y: number } {
+    if (!this.viewport) return { x: 0, y: 0 };
+
     const scale = this.viewport.scale.x;
     const worldX = (screenX - this.viewport.position.x) / scale;
     const worldY = (screenY - this.viewport.position.y) / scale;
@@ -149,6 +167,8 @@ export class PixiGame {
   }
 
   worldToScreen(worldX: number, worldY: number): { x: number; y: number } {
+    if (!this.viewport) return { x: 0, y: 0 };
+
     const scale = this.viewport.scale.x;
     const screenX = worldX * scale + this.viewport.position.x;
     const screenY = worldY * scale + this.viewport.position.y;
@@ -159,7 +179,9 @@ export class PixiGame {
     this.stop();
     window.removeEventListener('resize', this.handleResize.bind(this));
     this.updateCallbacks = [];
-    this.app.destroy(true, { children: true, texture: true });
+    if (this.app) {
+      this.app.destroy(true, { children: true, texture: true });
+    }
     console.log('PixiGame destroyed');
   }
 }
