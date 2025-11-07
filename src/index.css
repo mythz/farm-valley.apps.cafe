@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sasquatch-Style Global Styles */
+@layer base {
+  :root {
+    /* Warm, vibrant color palette */
+    --color-grass: #7ec850;
+    --color-dirt: #a67c52;
+    --color-water: #4a9eff;
+    --color-wood: #8b5a3c;
+    --color-stone: #7d7d7d;
+    --color-gold: #ffd700;
+
+    /* UI Colors */
+    --color-ui-bg: #f5e6d3;
+    --color-ui-border: #8b6f47;
+    --color-ui-text: #3d2817;
+
+    font-family: 'Comic Sans MS', 'Chalkboard', 'Marker Felt', cursive, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply m-0 p-0 overflow-hidden bg-forest-100;
+    width: 100vw;
+    height: 100vh;
+    user-select: none;
+    touch-action: none;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  canvas {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Custom UI Components with Sasquatch Style */
+@layer components {
+  .game-button {
+    @apply px-6 py-3 font-bold text-lg rounded-xl border-4 border-amber-800
+           bg-gradient-to-b from-wheat-400 to-wheat-600
+           shadow-lg cursor-pointer transition-all duration-150
+           hover:scale-105 hover:shadow-xl active:scale-95;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    font-family: 'Comic Sans MS', cursive;
+  }
+
+  .game-button:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .game-panel {
+    @apply bg-gradient-to-b from-amber-100 to-amber-200
+           border-4 border-amber-800 rounded-2xl p-4 shadow-2xl;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(139, 111, 71, 0.05) 10px,
+        rgba(139, 111, 71, 0.05) 20px
+      );
+  }
+
+  .inventory-slot {
+    @apply w-16 h-16 border-2 border-amber-700 rounded-lg
+           bg-gradient-to-br from-amber-50 to-amber-100
+           flex items-center justify-center cursor-pointer
+           transition-all duration-200 hover:scale-110 hover:shadow-lg;
+  }
+
+  .inventory-slot.active {
+    @apply border-green-600 bg-gradient-to-br from-green-100 to-green-200 shadow-green-400;
+  }
+
+  .hud-counter {
+    @apply px-4 py-2 bg-amber-900 text-white font-bold rounded-full
+           border-2 border-amber-700 shadow-lg flex items-center gap-2;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 1.1rem;
+  }
+
+  .crop-info {
+    @apply absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2
+           bg-gray-900 text-white px-3 py-2 rounded-lg text-sm whitespace-nowrap
+           opacity-0 pointer-events-none transition-opacity duration-200;
+  }
+
+  .crop-tile:hover .crop-info {
+    @apply opacity-100;
+  }
+
+  /* Wobbly hand-drawn effect for UI elements */
+  .hand-drawn {
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+
+  /* Animated sparkles for special items */
+  @keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    50% { opacity: 0.5; transform: scale(1.2) rotate(180deg); }
+  }
+
+  .sparkle {
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+
+  /* Bounce animation for ripe crops */
+  @keyframes bounce-crop {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .crop-ready {
+    animation: bounce-crop 0.5s ease-in-out infinite;
+  }
+
+  /* Sasquatch-style speech bubble */
+  .speech-bubble {
+    @apply relative bg-white border-4 border-gray-800 rounded-2xl p-4 shadow-lg;
+    font-family: 'Comic Sans MS', cursive;
+  }
+
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 30px;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 20px solid white;
+  }
+
+  .speech-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -25px;
+    left: 28px;
+    width: 0;
+    height: 0;
+    border-left: 17px solid transparent;
+    border-right: 17px solid transparent;
+    border-top: 22px solid #1f2937;
+    z-index: -1;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  .text-outline {
+    text-shadow:
+      -1px -1px 0 #000,
+       1px -1px 0 #000,
+      -1px  1px 0 #000,
+       1px  1px 0 #000,
+       2px  2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+
+  .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+  }
+}
+
+/* Loading screen */
+.loading-screen {
+  @apply fixed inset-0 flex items-center justify-center bg-gradient-to-b from-sky-300 to-forest-300;
+  z-index: 9999;
+}
+
+.loading-spinner {
+  @apply w-20 h-20 border-8 border-amber-300 border-t-amber-700 rounded-full;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Seasonal overlays */
+.season-spring {
+  filter: hue-rotate(0deg) saturate(1.1) brightness(1.05);
+}
+
+.season-summer {
+  filter: hue-rotate(10deg) saturate(1.2) brightness(1.1);
+}
+
+.season-fall {
+  filter: hue-rotate(20deg) saturate(1.15) brightness(0.95);
+}
+
+.season-winter {
+  filter: hue-rotate(-10deg) saturate(0.8) brightness(1.1);
+}
+
+/* Particle effects */
+.particle {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Smooth transitions */
+.transition-game {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
