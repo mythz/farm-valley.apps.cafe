@@ -1,0 +1,63 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="32"
+  height="32"
+  viewBox="0 0 32 32"
+>
+  <!-- Background (transparent by default) -->
+
+  <!-- Shadow -->
+  <ellipse cx="16" cy="28" rx="8" ry="2.2" fill="rgba(0,0,0,0.18)" />
+
+  <!-- Body -->
+  <rect x="8" y="9" width="16" height="14" rx="3" fill="#8B5A2B" />
+
+  <!-- Belly (slightly lighter) -->
+  <rect x="11" y="12" width="10" height="9" rx="2" fill="#9C6A34" />
+
+  <!-- Head -->
+  <rect x="8.5" y="2.5" width="15" height="11" rx="3" fill="#8B5A2B" />
+
+  <!-- Face mask (lighter front) -->
+  <rect x="10.5" y="5.5" width="11" height="7" rx="2" fill="#CDA47A" />
+
+  <!-- Eyes -->
+  <circle cx="13.5" cy="8.5" r="0.9" fill="#111111" />
+  <circle cx="18.5" cy="8.5" r="0.9" fill="#111111" />
+
+  <!-- Brows (simple, cartoon) -->
+  <rect x="12.3" y="7" width="2.5" height="0.6" fill="#6F4320" />
+  <rect x="17.3" y="7" width="2.5" height="0.6" fill="#6F4320" />
+
+  <!-- Mouth -->
+  <rect x="14" y="10.5" width="4" height="0.8" rx="0.4" fill="#5A3416" />
+
+  <!-- Hair tufts on head -->
+  <path
+    d="M12 2.5 L13.5 0.8 L15 2.5 Z"
+    fill="#8B5A2B"
+  />
+  <path
+    d="M18 2.5 L19.5 0.8 L21 2.5 Z"
+    fill="#8B5A2B"
+  />
+
+  <!-- Left Arm -->
+  <rect x="5" y="11" width="4" height="9" rx="1.5" fill="#8B5A2B" />
+  <!-- Left Hand -->
+  <rect x="5" y="18.5" width="4" height="2.5" rx="1.2" fill="#CDA47A" />
+
+  <!-- Right Arm -->
+  <rect x="23" y="11" width="4" height="9" rx="1.5" fill="#8B5A2B" />
+  <!-- Right Hand holding something (sneaky vibe) -->
+  <rect x="23" y="18.5" width="4" height="2.5" rx="1.2" fill="#CDA47A" />
+  <rect x="24.2" y="19.2" width="2" height="1.1" fill="#FFD447" />
+
+  <!-- Legs -->
+  <rect x="10" y="22" width="4.5" height="7" rx="1.5" fill="#8B5A2B" />
+  <rect x="17.5" y="22" width="4.5" height="7" rx="1.5" fill="#8B5A2B" />
+
+  <!-- Feet (slightly lighter toes) -->
+  <rect x="9.8" y="27.2" width="4.9" height="1.4" rx="0.7" fill="#CDA47A" />
+  <rect x="17.3" y="27.2" width="4.9" height="1.4" rx="0.7" fill="#CDA47A" />
+</svg>

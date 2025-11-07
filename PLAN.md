@@ -148,3 +148,5 @@ farmville-valley/
 - **Inspiration**: Sneaky Sasquatch's whimsical outdoor aesthetic meets farming sim mechanics
 
 This tech stack provides excellent performance, developer experience, and scalability for a 2D farming game while keeping the bundle size reasonable for web deployment!
+
+-- AC

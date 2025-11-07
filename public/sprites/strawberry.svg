@@ -1,0 +1,13 @@
+<svg id="strawberry" width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="strawberry">
+<!-- body (stylized heart/teardrop) -->
+<path d="M16 22c4 0 7-4 7-7.5C23 11 20 9 16 10c-4-1-7 1-7.5 4.5C8 18 12 22 16 22z" fill="#e63b4d" />
+<!-- seeds -->
+<g fill="#ffd7d9">
+<ellipse cx="14.5" cy="15" rx="0.5" ry="0.8" />
+<ellipse cx="17" cy="14.5" rx="0.5" ry="0.8" />
+<ellipse cx="13.5" cy="17" rx="0.5" ry="0.7" />
+<ellipse cx="18.5" cy="16.5" rx="0.5" ry="0.7" />
+</g>
+<!-- leaves -->
+<path d="M16 9c1.6 0 2.5 1 4 1.8 0 0-1-2.2-4-2.2s-4 2.2-4 2.2c1.2-.8 2.4-1.8 4-1.8z" fill="#2f8a3d" />
+</svg>

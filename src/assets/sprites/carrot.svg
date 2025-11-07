@@ -1,0 +1,7 @@
+<svg id="carrot" width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="carrot">
+<!-- body -->
+<path d="M20 10c-4 2-7 5-9 9 6 0 9-2 12-5 0-3-1-5-3-4z" fill="#f59e0b" transform="translate(-2,0) rotate(18 16 16)" />
+<!-- green top -->
+<path d="M11 9c2-2 5-2 7 0" fill="none" stroke="#2f7a2f" stroke-width="1.6" stroke-linecap="round" />
+<path d="M12 11c1-2 3-3 5-1" fill="none" stroke="#3da34d" stroke-width="1.4" stroke-linecap="round" />
+</svg>

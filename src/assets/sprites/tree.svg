@@ -1,0 +1,10 @@
+<svg id="tree" width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="tree">
+<!-- trunk -->
+<rect x="14" y="18" width="4" height="8" rx="1" fill="#8B5A2B" />
+<!-- foliage clusters -->
+<circle cx="16" cy="12" r="7" fill="#2E8B57" />
+<circle cx="10" cy="14" r="4.5" fill="#2FA36A" />
+<circle cx="22" cy="14" r="4.5" fill="#2FA36A" />
+<!-- subtle highlight -->
+<path d="M11 13c1.5-2 4-3 6-2" fill="none" stroke="#66CDAA" stroke-width="0.8" stroke-linecap="round" opacity="0.6" />
+</svg>

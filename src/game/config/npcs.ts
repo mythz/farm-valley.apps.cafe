@@ -1,0 +1,203 @@
+import type { NPC } from '../../types/game';
+import { NPCType } from '../../types/game';
+
+export const NPCS: NPC[] = [
+  {
+    id: 'bear_trader',
+    name: 'Barry the Bear',
+    type: NPCType.Bear,
+    position: { x: 100, y: 100 },
+    dialogue: [
+      "Grrrr... I mean, hello! 🐻",
+      "I only trade for FISH. Got any fish?",
+      "The forest is full of secrets, you know...",
+      "Sometimes I find shiny things in the caves!",
+      "Have you tried the blueberries? They're BEAR-y good! Haha!",
+    ],
+    currentDialogueIndex: 0,
+    friendship: 0,
+    questGiver: true,
+    trader: true,
+    tradeItems: [
+      { itemId: 'gold_ore', price: 100 },
+      { itemId: 'wild_berries', price: 20 },
+    ],
+  },
+  {
+    id: 'raccoon_merchant',
+    name: 'Ricky the Raccoon',
+    type: NPCType.Raccoon,
+    position: { x: 200, y: 150 },
+    dialogue: [
+      "Psst! Hey there, friend! 🦝",
+      "I've got some... 'totally legitimate' goods for sale!",
+      "Found this stuff in the trash— I mean, in my SHOP!",
+      "You didn't hear this from me, but there's treasure in the mountain...",
+      "Shiny things are my weakness. Got any gold?",
+    ],
+    currentDialogueIndex: 0,
+    friendship: 0,
+    questGiver: true,
+    trader: true,
+    tradeItems: [
+      { itemId: 'iron_ore', price: 30 },
+      { itemId: 'clay', price: 15 },
+    ],
+  },
+  {
+    id: 'ranger_sam',
+    name: 'Ranger Sam',
+    type: NPCType.Ranger,
+    position: { x: 300, y: 200 },
+    dialogue: [
+      "Welcome to Farm Valley! 🎩",
+      "I'm here to help keep the valley safe and tidy.",
+      "Have you explored the forest yet? It's beautiful!",
+      "Remember to water your crops every day!",
+      "The seasons change every 28 days. Plan accordingly!",
+    ],
+    currentDialogueIndex: 0,
+    friendship: 0,
+    questGiver: true,
+    trader: false,
+  },
+  {
+    id: 'fisherman_finn',
+    name: 'Finn the Fisherman',
+    type: NPCType.Fisherman,
+    position: { x: 400, y: 250 },
+    dialogue: [
+      "The fish are biting today! 🎣",
+      "I've been fishing these waters for 40 years!",
+      "Want to know a secret? Fish love rainy days!",
+      "The biggest fish come out at dawn and dusk.",
+      "I once caught a fish THIS big! ...Okay, maybe not that big.",
+    ],
+    currentDialogueIndex: 0,
+    friendship: 0,
+    questGiver: true,
+    trader: true,
+    tradeItems: [
+      { itemId: 'fish', price: 25 },
+    ],
+  },
+  {
+    id: 'forager_flora',
+    name: 'Flora the Forager',
+    type: NPCType.Forager,
+    position: { x: 150, y: 300 },
+    dialogue: [
+      "Nature provides everything we need! 🌿",
+      "I know where all the best berries grow!",
+      "Mushrooms are fascinating, aren't they?",
+      "The forest speaks to those who listen...",
+      "I can teach you about wild plants, if you'd like!",
+    ],
+    currentDialogueIndex: 0,
+    friendship: 0,
+    questGiver: true,
+    trader: true,
+    tradeItems: [
+      { itemId: 'wild_berries', price: 15 },
+      { itemId: 'mushroom', price: 80 },
+    ],
+  },
+];
+
+export const NPC_QUESTS = [
+  {
+    id: 'bear_fish_quest',
+    title: "Barry's Fish Request",
+    description: "Barry the Bear wants 5 fish. He seems really hungry!",
+    giver: 'bear_trader',
+    objectives: [
+      {
+        id: 'collect_fish',
+        description: 'Collect 5 fish',
+        type: 'collect' as const,
+        target: 'fish',
+        current: 0,
+        required: 5,
+        completed: false,
+      },
+    ],
+    rewards: [
+      { itemId: 'gold_ore', quantity: 2 },
+      { coins: 100 },
+      { friendship: 20 },
+    ],
+    completed: false,
+    active: false,
+  },
+  {
+    id: 'raccoon_shiny_quest',
+    title: "Ricky's Shiny Collection",
+    description: "Ricky wants gold bars for his collection. Very suspicious...",
+    giver: 'raccoon_merchant',
+    objectives: [
+      {
+        id: 'craft_gold_bars',
+        description: 'Craft 3 gold bars',
+        type: 'craft' as const,
+        target: 'gold_bar',
+        current: 0,
+        required: 3,
+        completed: false,
+      },
+    ],
+    rewards: [
+      { coins: 500 },
+      { friendship: 30 },
+    ],
+    completed: false,
+    active: false,
+  },
+  {
+    id: 'ranger_crops_quest',
+    title: "Ranger's Harvest Challenge",
+    description: "Ranger Sam wants to see you harvest 20 crops to prove you're a real farmer!",
+    giver: 'ranger_sam',
+    objectives: [
+      {
+        id: 'harvest_crops',
+        description: 'Harvest 20 crops',
+        type: 'harvest' as const,
+        current: 0,
+        required: 20,
+        completed: false,
+      },
+    ],
+    rewards: [
+      { itemId: 'strawberry_seed', quantity: 5 },
+      { coins: 200 },
+      { friendship: 25 },
+    ],
+    completed: false,
+    active: false,
+  },
+  {
+    id: 'flora_mushroom_quest',
+    title: "Flora's Fungi Study",
+    description: "Flora is studying mushrooms and needs your help collecting them!",
+    giver: 'forager_flora',
+    objectives: [
+      {
+        id: 'collect_mushrooms',
+        description: 'Collect 10 mushrooms',
+        type: 'collect' as const,
+        target: 'mushroom',
+        current: 0,
+        required: 10,
+        completed: false,
+      },
+    ],
+    rewards: [
+      { itemId: 'mushroom_spore', quantity: 10 },
+      { coins: 150 },
+      { friendship: 20 },
+    ],
+    completed: false,
+    active: false,
+  },
+];
+
